@@ -1,0 +1,28 @@
+{
+  "archive": "process_source.npz",
+  "description": "Privileged source-domain daily process trajectories",
+  "arrays": {
+    "daily": {"dtype": "float32", "shape": ["N", "T", "D_daily"]},
+    "static": {"dtype": "float32", "shape": ["N", "D_static"]},
+    "sequence_mask": {"dtype": "float32|bool", "shape": ["N", "T"]},
+    "yield_target": {"dtype": "float32", "shape": ["N", 1]},
+    "states": {
+      "dtype": "float32",
+      "shape": ["N", "T", 5],
+      "order": ["soil_water", "et", "water_sufficiency", "biomass", "lai"]
+    },
+    "state_mask": {"dtype": "float32|bool", "shape": ["N", "T", 5]},
+    "state_confidence": {"dtype": "float32", "shape": ["N", "T", 5]},
+    "fluxes": {
+      "dtype": "float32",
+      "shape": ["N", "T", 6],
+      "order": ["rainfall", "irrigation", "runoff_prior", "drainage_prior", "et_potential", "solar_radiation"]
+    },
+    "flux_mask": {"dtype": "float32|bool", "shape": ["N", "T", 6]},
+    "stage_index": {"dtype": "int64", "shape": ["N", "T"], "range": [-1, 3]},
+    "stage_mask": {"dtype": "float32|bool", "shape": ["N", "T"]},
+    "group_id": {"dtype": "int64|string", "shape": ["N"]},
+    "daily_feature_names": {"dtype": "unicode", "shape": ["D_daily"]},
+    "static_feature_names": {"dtype": "unicode", "shape": ["D_static"]}
+  }
+}

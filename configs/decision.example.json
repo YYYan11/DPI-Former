@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "output_dir": "outputs/smoke_decision",
+  "data": {
+    "annual_checkpoint": "outputs/smoke_transfer/annual_transfer.pt",
+    "annual_archive": "data/example/annual_yield.npz",
+    "annual_split": "data/example/annual_split.npz"
+  },
+  "decision": {
+    "irrigation_feature": "irrigation_mm",
+    "calendar_policy_year": 2023,
+    "canal_available_days": [6, 7, 8, 9, 20, 21, 22, 23, 34, 35, 36, 37, 48, 49, 50, 51],
+    "trust_radius_days": 7,
+    "sample_split": "val",
+    "maximum_samples": 4,
+    "modes": ["no_canal", "dates_only", "full_hard"],
+    "retentions": [0.95, 0.98, 0.99]
+  },
+  "optimization": {
+    "steps": 10,
+    "learning_rate": 0.05,
+    "yield_shortfall_penalty": 100.0,
+    "yield_tolerance": 1.0
+  }
+}

@@ -1,0 +1,19 @@
+# Stage source, public configuration templates, documentation and schemas only.
+*
+!/.gitignore
+!/README.md
+!/pyproject.toml
+!/requirements.txt
+!/src/
+!/src/dpit/
+!/src/dpit/*.py
+!/src/dpit/cli/
+!/src/dpit/cli/*.py
+!/tests/
+!/tests/test_*.py
+!/configs/
+!/configs/*.example.json
+!/schemas/
+!/schemas/*.schema.json
+!/scripts/
+!/scripts/run_smoke.sh

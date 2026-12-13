@@ -1,0 +1,14 @@
+{
+  "archive": "annual_yield.npz",
+  "description": "Annual transfer samples containing deployable inputs only",
+  "forbidden_arrays": ["states", "state_mask", "state_confidence", "fluxes", "flux_mask"],
+  "arrays": {
+    "daily": {"dtype": "float32", "shape": ["N", "T", "D_daily"]},
+    "static": {"dtype": "float32", "shape": ["N", "D_static"]},
+    "sequence_mask": {"dtype": "float32|bool", "shape": ["N", "T"]},
+    "yield_target": {"dtype": "float32", "shape": ["N", 1]},
+    "group_id": {"dtype": "int64|string", "shape": ["N"]},
+    "daily_feature_names": {"dtype": "unicode", "shape": ["D_daily"]},
+    "static_feature_names": {"dtype": "unicode", "shape": ["D_static"]}
+  }
+}

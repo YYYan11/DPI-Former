@@ -1,0 +1,14 @@
+{
+  "archive": "*_split.npz",
+  "description": "Disjoint group-isolated index arrays",
+  "arrays": {
+    "train_idx": {"dtype": "int64", "shape": ["N_train"]},
+    "val_idx": {"dtype": "int64", "shape": ["N_val"]},
+    "test_idx": {"dtype": "int64", "shape": ["N_test"]}
+  },
+  "constraints": [
+    "No index may occur in more than one split.",
+    "No group_id may occur in more than one split.",
+    "Scalers and hyperparameters may not use test_idx."
+  ]
+}

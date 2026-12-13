@@ -1,0 +1,41 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "output_dir": "outputs/smoke_pretraining",
+  "data": {
+    "process_archive": "data/example/process_source.npz",
+    "source_split": "data/example/source_split.npz"
+  },
+  "model": {
+    "d_model": 32,
+    "nhead": 4,
+    "num_layers": 2,
+    "dim_feedforward": 64,
+    "dropout": 0.2,
+    "max_len": 64
+  },
+  "training": {
+    "epochs": 2,
+    "patience": 2,
+    "batch_size": 12,
+    "num_workers": 0,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0
+  },
+  "process": {
+    "loss_weights": {
+      "yield_data": 1.0,
+      "state": 1.0,
+      "water_balance": 0.1,
+      "et_bounds": 0.1,
+      "growth": 0.1
+    },
+    "growth_prior": {
+      "stage_rue": [1.2, 1.5, 1.7, 0.9],
+      "stage_senescence": [0.0, 0.0, 0.002, 0.012],
+      "extinction_k": 0.55
+    },
+    "stage_weights": [1.0, 1.25, 1.5, 0.9]
+  }
+}

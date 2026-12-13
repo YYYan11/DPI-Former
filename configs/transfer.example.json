@@ -1,0 +1,31 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "output_dir": "outputs/smoke_transfer",
+  "data": {
+    "process_checkpoint": "outputs/smoke_pretraining/process_pretraining.pt",
+    "process_archive": "data/example/process_source.npz",
+    "source_split": "data/example/source_split.npz",
+    "annual_archive": "data/example/annual_yield.npz",
+    "annual_split": "data/example/annual_split.npz"
+  },
+  "transfer_model": {
+    "adapter_hidden_dim": 32,
+    "adapter_dropout": 0.1,
+    "gate_max": 0.25,
+    "gate_initial_bias": -6.0
+  },
+  "training": {
+    "epochs": 2,
+    "patience": 2,
+    "batch_size": 12,
+    "replay_batch_size": 12,
+    "num_workers": 0,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "alignment_weight": 0.01,
+    "replay_weight": 0.1,
+    "replay_interval": 4
+  }
+}
